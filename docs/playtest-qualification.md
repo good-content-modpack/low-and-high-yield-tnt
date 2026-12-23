@@ -1,4 +1,4 @@
-# Scalable TNT — playtest qualification inventory (source, not a pass report)
+# Low- and High-Yield TNT — playtest qualification inventory (source, not a pass report)
 
 Status: **authoring/inventory only**. No tests, builds, GameTests, pack runs, or client sessions were executed for this document. This checkout's source is not proof that the same code is in the staged build-69 candidate; compare the exact candidate jar, source commit/provenance, recipe/tag data and server/client pack pair before attributing any result to it. Build 69 is an inventory reference, not approval to execute or release it. No friends' Lineage playtest result is asserted here.
 
