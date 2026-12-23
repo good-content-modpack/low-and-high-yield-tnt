@@ -6,7 +6,7 @@ license="MIT"
 modId="${modId}"
 version="${modVersion}"
 displayName="${modName}"
-authors="Better Content"
+authors="Good Content"
 description='''Adds bounded sand and gunpowder TNT variants using vanilla fuse and explosion integration.'''
 
 [[dependencies.${modId}]]
