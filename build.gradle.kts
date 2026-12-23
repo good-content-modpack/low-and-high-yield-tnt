@@ -80,7 +80,7 @@ tasks.matching { it.name == "runGameTestServer" }.configureEach {
         if (!report.contains("1 tests are now running!")
             || !report.contains("1 GAME TESTS COMPLETE")
             || !report.contains("All 1 required tests passed :)")) {
-            throw GradleException("Scalable TNT GameTest did not execute and pass its required profile")
+            throw GradleException("Low- and High-Yield TNT GameTest did not execute and pass its required profile")
         }
     }
 }
