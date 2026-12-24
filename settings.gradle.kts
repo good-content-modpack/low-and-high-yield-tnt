@@ -7,4 +7,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "scalable-tnt"
+rootProject.name = "low-and-high-yield-tnt"

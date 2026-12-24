@@ -51,7 +51,7 @@ dependencies {
     testImplementation("com.fasterxml.jackson.core:jackson-databind:2.18.2")
 }
 
-mixin { config("scalable_tnt.mixins.json") }
+mixin { config("yield_tnt.mixins.json") }
 
 tasks.named<Jar>("jar") { finalizedBy("reobfJar") }
 val stageRuntimeJar by tasks.registering(Copy::class) {
