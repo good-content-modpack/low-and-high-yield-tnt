@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "com.goodcontent.yieldtnt.mixin",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "yield_tnt.refmap.json",
   "mixins": [
     "PrimedTntExplosionMixin"
   ],

@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class ScalableTntResourceTest {
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -30,7 +29,7 @@ class ScalableTntResourceTest {
         final JsonNode mixins = JSON.readTree(RESOURCES.resolve("yield_tnt.mixins.json").toFile());
         assertEquals(List.of("PrimedTntExplosionMixin"), readStrings(mixins.path("mixins")));
         assertEquals("JAVA_17", mixins.path("compatibilityLevel").asText());
-        assertFalse(mixins.has("refmap"));
+        assertEquals("yield_tnt.refmap.json", mixins.path("refmap").asText());
     }
 
     private static void assertRecipe(
