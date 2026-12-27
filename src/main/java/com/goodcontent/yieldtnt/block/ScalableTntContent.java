@@ -5,18 +5,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.core.Position;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
@@ -55,8 +47,8 @@ public final class ScalableTntContent {
             protected net.minecraft.world.item.ItemStack execute(
                     final BlockSource source,
                     final net.minecraft.world.item.ItemStack stack) {
-                final Position position = DispenserBlock.getDispensePosition(source);
-                if (block.primeAt(source.getLevel(), position.x(), position.y(), position.z(), null)) {
+                final BlockPos position = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
+                if (block.primeAt(source.getLevel(), position.getX() + 0.5, position.getY(), position.getZ() + 0.5, null)) {
                     stack.shrink(1);
                     setSuccess(true);
                 } else {

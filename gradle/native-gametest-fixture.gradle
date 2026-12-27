@@ -1,9 +1,19 @@
+import java.nio.file.FileAlreadyExistsException
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.StandardOpenOption
+
 // Source fixture only: absent settings should use native defaults without Settings ERROR.
 // Existing settings and prior native evidence must not be overwritten by this preparation.
 def prepareNativeProperties = { File properties ->
-    if (!properties.exists()) {
-        properties.parentFile.mkdirs()
-        properties.text = '# Fresh source GameTest fixture: native defaults, no overrides.\n'
+    def path = properties.toPath()
+    Files.createDirectories(path.parent)
+    try {
+        Files.writeString(path, '# Fresh source GameTest fixture: native defaults, no overrides.\n',
+            StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)
+    } catch (FileAlreadyExistsException ignored) {
+        if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
+            throw new GradleException('Unsafe native server.properties path: ' + path)
     }
 }
 def verifyNativeDiagnostics = { String text ->

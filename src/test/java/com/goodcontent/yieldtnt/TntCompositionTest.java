@@ -38,6 +38,15 @@ class TntCompositionTest {
     }
 
     @Test
+    void protectionBoundsRetainBothAuthoredStrengthsAndInteriorValues() {
+        for (var variant : TntComposition.Variant.values()) {
+            assertEquals(variant.power(), TntComposition.boundedPower(variant.power()), variant.name());
+        }
+        assertEquals(3.75F, TntComposition.boundedPower(3.75F));
+        assertEquals(TntComposition.VANILLA_POWER, TntComposition.boundedPower(TntComposition.VANILLA_POWER));
+    }
+
+    @Test
     void persistedStrengthIsClampedAndCorruptValuesFallBackToVanilla() {
         assertEquals(TntComposition.MIN_VARIANT_POWER, TntComposition.boundedPower(0.0F));
         assertEquals(TntComposition.MAX_VARIANT_POWER, TntComposition.boundedPower(99.0F));
