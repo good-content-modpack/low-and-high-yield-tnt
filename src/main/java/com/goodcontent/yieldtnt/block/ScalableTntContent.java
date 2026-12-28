@@ -48,7 +48,7 @@ public final class ScalableTntContent {
                     final BlockSource source,
                     final net.minecraft.world.item.ItemStack stack) {
                 final BlockPos position = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
-                if (block.primeAt(source.getLevel(), position.getX() + 0.5, position.getY(), position.getZ() + 0.5, null)) {
+                if (block.dispensePrimed(source.getLevel(), position)) {
                     stack.shrink(1);
                     setSuccess(true);
                 } else {

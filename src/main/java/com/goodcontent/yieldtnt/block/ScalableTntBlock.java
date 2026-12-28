@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,13 +32,12 @@ public final class ScalableTntBlock extends TntBlock {
         this.variant = variant;
     }
 
-    public boolean primeAt(
-            final Level level,
-            final double x,
-            final double y,
-            final double z,
-            final LivingEntity owner) {
-        return insertPrimed(level, x, y, z, owner, false) != null;
+    boolean dispensePrimed(Level level, BlockPos pos) {
+        var primed = insertPrimed(level, pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, null, false);
+        if (primed == null) return false;
+        level.playSound(null, pos, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.gameEvent(primed, GameEvent.ENTITY_PLACE, pos);
+        return true;
     }
 
     private PrimedTnt insertPrimed(Level level, double x, double y, double z, LivingEntity owner, boolean chained) {
@@ -151,6 +151,7 @@ public final class ScalableTntBlock extends TntBlock {
             return InteractionResult.PASS;
         }
 
+        var usedItem = held.getItem();
         if (primeAndRemove(state, level, pos, player)) {
             if (fireCharge) {
                 if (!player.getAbilities().instabuild) {
@@ -159,6 +160,7 @@ public final class ScalableTntBlock extends TntBlock {
             } else {
                 held.hurtAndBreak(1, player, brokenPlayer -> brokenPlayer.broadcastBreakEvent(hand));
             }
+            player.awardStat(Stats.ITEM_USED.get(usedItem));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

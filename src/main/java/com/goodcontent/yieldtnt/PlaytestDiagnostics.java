@@ -18,12 +18,7 @@ public final class PlaytestDiagnostics {
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { LOG.reset("server"); }
 
-    @Mod.EventBusSubscriber(modid = ScalableTntMod.MOD_ID, value = net.minecraftforge.api.distmarker.Dist.CLIENT)
-    public static final class ClientLifecycle {
-        @SubscribeEvent public static void disconnect(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
-            LOG.reset("client");
-        }
-    }
+    // Priming telemetry is server-side. Integrated client logout must not flush its window.
 
     @Mod.EventBusSubscriber(modid = ScalableTntMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static final class Startup {
